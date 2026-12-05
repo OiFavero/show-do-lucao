@@ -62,6 +62,10 @@ input{width:100%;box-sizing:border-box;padding:15px;border-radius:40px;border:2p
 .reveal{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:clamp(32px,6vw,64px);text-align:center;margin:12px 0 22px}
 .rk{text-align:center;font-weight:700;margin:8px 0}
 .wide .hex.q h2{font-size:clamp(28px,3.6vw,44px)}.wide .opt{font-size:26px}
+.lob{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:26px;text-align:center}.lob .qr{width:min(30vw,300px);margin:0 auto 14px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:60px}.names .hex.chip{width:100%;min-width:0}
+.pop{animation:pop .4s ease-out}@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:760px){.lob{grid-template-columns:1fr}.lob .qr{width:min(60vw,260px)}}
 </style></head><body><div class="beams"><i></i><i></i><i></i><i></i><i></i></div><div class="floor"></div><div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
@@ -2471,7 +2475,7 @@ function hostInit(){
   room.on("cmd",m=>{const d=m.data;if(d&&d.pin===PIN&&d.act==="primary")primary()});
   setInterval(pub,3000);
   const t00=Date.now();document.addEventListener("keydown",e=>{if(Date.now()-t00<800||e.repeat||(e.target&&e.target.tagName==="INPUT"))return;if(e.key===" "||e.key==="Enter"){e.preventDefault();primary()}});
-  go("intro");
+  go("lobby");
 }
 function pub(){const kk=G.phase==="final"?"f":G.qi;room.emit("state",{lab:LAB[G.phase]||"",np:Object.keys(names()).length,na:Object.keys(G.A).filter(x=>G.A[x][kk]).length,ph:G.phase,qi:G.qi,tx:G.phase==="q"?QO[G.order[G.qi]][0]:"",n:G.order.length,sus:G.phase==="final"?G.sus:{},ep:G.ep})}
 function go(ph){clearInterval(G.tk);G.adv=false;G.phase=ph;({intro:drawIntro,lobby:drawLobby,q:drawQ,final:drawFinal,end:drawEnd,reveal:drawEnd})[ph]();ctrl();pub()}
@@ -2482,9 +2486,9 @@ function next(){if(G.phase!=="q")return;if(G.qi<G.order.length-1){G.qi++;go("q")
 function cn(){const e=$("#cn");if(!e)return;const n=Object.keys(names()).length;e.textContent=n===1?"1 jogador conectado":n+" jogadores conectados"}
 function drawIntro(){app.className="wide";app.innerHTML='<div class="center"><div class="brand big">'+LOGO+'</div><div class="qr">'+QR+'</div><p class="go">Aponte a câmera do celular e entre no jogo</p><p class="sub" id="cn"></p></div>';cn()}
 function drawLobby(){
-  app.className="wide";const nm=names(),ks=Object.keys(nm);
-  app.innerHTML='<div class="center"><div class="brand big">'+LOGO+'</div><div class="qr" style="width:min(26vw,190px);margin:16px auto 6px;padding:10px">'+QR+'</div><p class="sub" style="margin-top:10px">Quem já está no jogo</p><div class="chips2" id="ch"></div><p class="go" id="cn2"></p></div>';
-  ks.forEach(k=>{const c=document.createElement("div");c.className="hex chip";c.innerHTML='<div class="in"></div>';c.firstChild.textContent=nm[k];$("#ch").append(c)});
+  app.className="wide";const nm=names(),ks=Object.keys(nm);G.seen=G.seen||{};
+  app.innerHTML='<div class="center"><div class="brand big">'+LOGO+'</div><div class="lob"><div class="lq"><div class="qr">'+QR+'</div><p class="go">Aponte a câmera do celular e entre no jogo</p></div><div class="lr"><p class="sub" style="text-align:left">Quem já está no jogo</p><div class="names" id="ch"></div><p class="go" id="cn2" style="text-align:left;margin-top:16px"></p></div></div></div>';
+  ks.forEach(k=>{const c=document.createElement("div");c.className="hex chip"+(G.seen[k]?"":" pop");G.seen[k]=1;c.innerHTML='<div class="in"></div>';c.firstChild.textContent=nm[k];$("#ch").append(c)});
   $("#cn2").textContent=ks.length?(ks.length===1?"1 jogador pronto":ks.length+" jogadores prontos"):"Aguardando jogadores…";
 }
 function timerH(lim,end){G.t0=Date.now();G.end=end;G.tk=setInterval(()=>{const e=(Date.now()-G.t0)/1000;$("#b").style.width=Math.max(0,100-e/lim*100)+"%";$("#s").textContent=Math.max(0,Math.ceil(lim-e))+"s";drawCount()},200)}
