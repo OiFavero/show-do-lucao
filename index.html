@@ -17,7 +17,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-3;background:radial-grad
 @keyframes sway{from{opacity:.45}to{opacity:.95}}
 .floor{position:fixed;left:-30%;right:-30%;bottom:0;height:36%;z-index:-2;background:repeating-linear-gradient(90deg,rgba(45,227,168,.4) 0 2px,transparent 2px 64px),repeating-linear-gradient(0deg,rgba(45,227,168,.32) 0 2px,transparent 2px 44px);transform:perspective(320px) rotateX(58deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
 #app{min-height:100svh;max-width:520px;margin:0 auto;padding:16px 18px 26px;display:flex;flex-direction:column;box-sizing:border-box}
-#app.wide{max-width:980px}
+#app.wide{max-width:980px;padding-bottom:76px}
 h1,h2{font-family:'Space Grotesk',Inter,sans-serif;margin:0;line-height:1.15}
 p{font-size:17px;line-height:1.5;margin:0 0 14px}
 .gold{background:linear-gradient(#ffc7b4,#ff7a59 58%,#e0452c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #8f2a17) drop-shadow(0 5px 8px rgba(0,0,0,.5))}
@@ -62,10 +62,15 @@ input{width:100%;box-sizing:border-box;padding:15px;border-radius:40px;border:2p
 .reveal{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:clamp(32px,6vw,64px);text-align:center;margin:12px 0 22px}
 .rk{text-align:center;font-weight:700;margin:8px 0}
 .wide .hex.q h2{font-size:clamp(28px,3.6vw,44px)}.wide .opt{font-size:26px}
-.lob{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:26px;text-align:center}.lob .qr{width:min(30vw,300px);margin:0 auto 14px}
+.lob{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:12px;text-align:center}.lob .qr{width:min(22vw,220px);margin:0 auto 10px;padding:10px}
 .names{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:60px}.names .hex.chip{width:100%;min-width:0}
 .pop{animation:pop .4s ease-out}@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @media(max-width:760px){.lob{grid-template-columns:1fr}.lob .qr{width:min(60vw,260px)}}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:left}
+.rule{display:flex;gap:10px;align-items:flex-start;background:rgba(2,28,36,.72);border:1px solid rgba(45,227,168,.45);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.35}
+.rule i{font-style:normal;font-size:20px}.rule.warn{border-color:#ff9a80;background:rgba(120,32,20,.6)}
+.warnbox{border:2px solid #ff9a80;background:rgba(150,40,25,.6);border-radius:14px;padding:12px 16px;margin:12px 0;font-weight:700;font-size:16px;line-height:1.4;text-align:center}
+@media(max-width:760px){.rules{grid-template-columns:1fr}}
 </style></head><body><div class="beams"><i></i><i></i><i></i><i></i><i></i></div><div class="floor"></div><div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
@@ -2372,33 +2377,32 @@ var qrcode = function() {
 const LOGO='<div class="plate"><span class="q">$</span><b class="l1">SHOW DO</b><b class="l2">MILHÃO</b></div><div class="sub2">STUDIO CM · BY TIME DO CELSO</div>';
 let QR="";
 const QO=[
-["Cantarola sem aviso e sem plateia","nao","Celso"],
-["Já bateu em mais portas do que qualquer um daqui","sim","Josias"],
-["Dirige como quem foge do relógio","nao","Júlia"],
-["Senta perto do chão e levanta de prato cheio","sim","Josias"],
-["Tem uma teoria pra cada notícia","talvez","Amanda"],
-["Só sai da rotina se o gato permitir","nao","Gabs"],
-["Parece anotar em silêncio tudo o que fazemos","sim","Josias"],
-["Já fez muita gente dançar numa pista","nao","Pauly"],
-["Chega ao café com uma lembrança da cozinha de casa","sim","Josias"],
-["Grava a festa inteira e some da foto","nao","Henrique"],
-["Aparece na gravação por um instante, e o corte leva embora","sim","Josias"],
-["Pede coisas emprestadas no escritório","talvez",""],
-["Tem um zoológico no passado","nao","Michele"],
-["Fala de um jeito coloquial, mas sempre educado","sim","Josias"],
-["Tem uma agenda de tarefas pra todo mundo","nao","Naty"],
-["Às vezes fica descalço de tão à vontade","sim","Josias"],
-["Arrisca umas palavras em espanhol","sim","Josias"],
-["Dá aula de inglês pra crianças","nao","Pauly"],
-["Nunca tira o tênis","nao","Josias"],
-["Come pouco no café da manhã","nao","Josias"],
-["Fala mais de um idioma","talvez","Pauly"],
-["Já foi desbravador","nao","Henrique"],
-["Aparece em todos os vídeos do studio","nao","Josias"]
+["Canta de repente, sem motivo nenhum","nao","Celso",1],
+["Já bateu em mais portas do que qualquer um daqui","sim","Josias",1],
+["Come bastante, e o time todo já brincou com isso","sim","Josias",1],
+["Senta perto do chão e levanta de prato cheio","sim","Josias",1],
+["Tem uma teoria esperando pra te contar","nao","Amanda",1],
+["Come sempre a mesma coisa, no mesmo horário","nao","Gabs",1],
+["Parece anotar em silêncio tudo o que fazemos","sim","Josias",1],
+["Já tentou fazer muita gente dançar na pista","nao","Pauly",1],
+["Sempre aparece com um reforço da cozinha de casa","sim","Josias",1],
+["Pode gravar mil coisas, mas não aparece na foto","nao","Henrique",1],
+["Não perde o treino na academia","talvez","Gabs",1],
+["Vive pedindo o celular do comercial pro pessoal","sim","Josias",1.5],
+["Já criou galo, cabra e periquito","nao","Michele",1],
+["Fala de um jeito coloquial, mas sempre educado","sim","Josias",1],
+["Organiza as vendas e passa as tarefas pra todo mundo","nao","Naty",1],
+["Às vezes fica descalço de tão à vontade","sim","Josias",1],
+["Já misturou duas línguas na mesma conversa no escritório","talvez","Pauly",1],
+["Nunca tira o tênis","nao","Josias",1],
+["Sabe fazer fogueira como ninguém","nao","Henrique",1],
+["Já ouviu o relógio ponto dizer “entrada tarde” muitas vezes","sim","Henrique",1]
 ];
 const NAMES=["Celso","Amanda","Pauly","Naty","Gabs","Júlia","Michele","Henrique","Josias"];
 const OPS=["Sim","Não","Talvez","Depende"],KEY=["sim","nao","talvez","depende"];
-const LIM=window.__LIM||20,LIMG=window.__LIMG||30;
+const LIM=window.__LIM||40,LIMG=window.__LIMG||40;
+const RULES=[["⏱",LIM+" segundos por pergunta"],["💬","4 alternativas: Sim, Não, Talvez ou Depende"],["❓",QO.length+" frases sobre o amigo secreto e um palpite final"],["⚡","Quanto mais rápido você responde, mais pontos"]];
+function rulesHTML(){return '<div class="rules">'+RULES.map((r,i)=>'<div class="rule"><i>'+r[0]+'</i><span>'+r[1]+'</span></div>').join("")+'</div>'}
 const $=s=>document.querySelector(s),app=$("#app");
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const SB_URL="https://fitnqoyeshsubcbvehvc.supabase.co",SB_KEY="sb_publishable_yIgELHvNHcjTQL5yvOfT_w_kj-iob-q",PIN="3805";
@@ -2440,7 +2444,7 @@ function remoteInit(){
 function startRemote(pin){
   app.className="";
   app.innerHTML='<div class="center"><div class="brand big">'+LOGO+'</div><p class="sub" style="margin-top:18px" id="r1"></p><p class="go" id="r2"></p><p class="fb" id="r3"></p><button id="rb" class="btn" style="font-size:22px;padding:22px"></button></div>';
-  const NM={intro:"Abertura",lobby:"Sala de espera",final:"Palpite final",end:"Ranking",reveal:"Revelação feita"};
+  const NM={intro:"Abertura",lobby:"Sala de espera",final:"Palpite final",end:"Ranking",reveal:"Revelação feita",parcial:"Ranking parcial",pal:"Palpite antecipado",palres:"Resultado do palpite",win:"Temos um vencedor"};
   const draw=()=>{
     const s=ST,b=$("#rb");
     if(!s){$("#r1").textContent="Aguardando o telão…";$("#r2").textContent="";$("#r3").textContent="";b.textContent="Sem sinal do telão";b.disabled=true;return}
@@ -2461,13 +2465,13 @@ async function boot(){
   if(location.hash==="#controle")remoteInit();else if(wantHost)pinScreen();else playerInit();
 }
 /* ---------- TELÃO (anfitrião) ---------- */
-const LAB={intro:"Abrir sala de espera",lobby:"Começar o jogo",q:"Próxima pergunta",final:"Encerrar palpites",end:"Revelar o amigo secreto",reveal:""};
+const LAB={intro:"Abrir sala de espera",lobby:"Começar o jogo",q:"Próxima pergunta",final:"Encerrar palpites",end:"Revelar o amigo secreto",reveal:"",parcial:"Continuar",pal:"Encerrar palpites",palres:"Continuar",win:"Ver ranking e revelar"};
 function names(){const m={};room.peers().forEach(p=>{const x=p.presence;if(x&&x.role==="p"&&typeof x.pid==="string"&&typeof x.name==="string"){m[x.pid]=x.name.slice(0,24);G.nm[x.pid]=m[x.pid]}});return m}
 function hostInit(){
   QR=mkQR();G={phase:"intro",qi:-1,order:[],A:{},nm:{},sus:{},ep:Date.now(),tk:null,t0:0};
   room.on("ans",m=>{
     const d=m.data;if(!d||typeof d.pid!=="string"||d.pid.length>16||typeof d.v!=="string"||d.v.length>12)return;
-    const cur=G.phase==="final"?"f":G.phase==="q"?G.qi:null;if(cur===null||d.qi!==cur)return;
+    const cur=G.phase==="final"?"f":G.phase==="pal"?"p":G.phase==="q"?G.qi:null;if(cur===null||d.qi!==cur)return;
     const e=Math.max(0,Math.min(+d.e||0,G.phase==="q"?LIM:LIMG));
     (G.A[d.pid]=G.A[d.pid]||{})[cur]={v:d.v,e:e};drawCount();
   });
@@ -2477,24 +2481,25 @@ function hostInit(){
   const t00=Date.now();document.addEventListener("keydown",e=>{if(Date.now()-t00<800||e.repeat||(e.target&&e.target.tagName==="INPUT"))return;if(e.key===" "||e.key==="Enter"){e.preventDefault();primary()}});
   go("lobby");
 }
-function pub(){const kk=G.phase==="final"?"f":G.qi;room.emit("state",{lab:LAB[G.phase]||"",np:Object.keys(names()).length,na:Object.keys(G.A).filter(x=>G.A[x][kk]).length,ph:G.phase,qi:G.qi,tx:G.phase==="q"?QO[G.order[G.qi]][0]:"",n:G.order.length,sus:G.phase==="final"?G.sus:{},ep:G.ep})}
-function go(ph){clearInterval(G.tk);G.adv=false;G.phase=ph;({intro:drawIntro,lobby:drawLobby,q:drawQ,final:drawFinal,end:drawEnd,reveal:drawEnd})[ph]();ctrl();pub()}
+function pub(){const kk=G.phase==="final"?"f":G.phase==="pal"?"p":G.qi;room.emit("state",{lab:LAB[G.phase]||"",np:Object.keys(names()).length,na:Object.keys(G.A).filter(x=>G.A[x][kk]).length,ph:G.phase,qi:G.qi,tx:G.phase==="q"?QO[G.order[G.qi]][0]:"",n:G.order.length,sus:(G.phase==="final"||G.phase==="pal")?G.sus:{},w:G.win||"",ep:G.ep})}
+function go(ph){clearInterval(G.tk);G.adv=false;G.phase=ph;({intro:drawIntro,lobby:drawLobby,q:drawQ,final:drawFinal,end:drawEnd,reveal:drawEnd,parcial:drawParcial,pal:drawPal,palres:drawPalRes,win:drawWin})[ph]();ctrl();pub()}
 function ctrl(){let b=$("#hc");if(!b){b=document.createElement("button");b.id="hc";b.className="btn hc";b.onclick=primary;document.body.append(b)}b.textContent=LAB[G.phase];b.hidden=!LAB[G.phase]}
-function primary(){const p=G.phase;if(p==="intro")go("lobby");else if(p==="lobby"){if(Object.keys(names()).length)startGame()}else if(p==="q")next();else if(p==="final")go("end");else if(p==="end")go("reveal")}
+function primary(){const p=G.phase;if(p==="intro")go("lobby");else if(p==="lobby"){if(Object.keys(names()).length)startGame()}else if(p==="q")next();else if(p==="final")go("end");else if(p==="end")go("reveal");else if(p==="parcial")cont();else if(p==="pal")evalPal();else if(p==="palres")cont();else if(p==="win")go("reveal")}
 function startGame(){G.order=shuffle(QO.map((_,k)=>k));G.qi=0;G.A={};go("q")}
-function next(){if(G.phase!=="q")return;if(G.qi<G.order.length-1){G.qi++;go("q")}else{suspects();go("final")}}
+function next(){if(G.phase!=="q")return;const n=G.qi+1;if(n===10){suspects();go("pal")}else if(n%5===0)go("parcial");else cont()}
+function cont(){if(G.qi<G.order.length-1){G.qi++;go("q")}else{suspects();go("final")}}
 function cn(){const e=$("#cn");if(!e)return;const n=Object.keys(names()).length;e.textContent=n===1?"1 jogador conectado":n+" jogadores conectados"}
 function drawIntro(){app.className="wide";app.innerHTML='<div class="center"><div class="brand big">'+LOGO+'</div><div class="qr">'+QR+'</div><p class="go">Aponte a câmera do celular e entre no jogo</p><p class="sub" id="cn"></p></div>';cn()}
 function drawLobby(){
   app.className="wide";const nm=names(),ks=Object.keys(nm);G.seen=G.seen||{};
-  app.innerHTML='<div class="center"><div class="brand big">'+LOGO+'</div><div class="lob"><div class="lq"><div class="qr">'+QR+'</div><p class="go">Aponte a câmera do celular e entre no jogo</p></div><div class="lr"><p class="sub" style="text-align:left">Quem já está no jogo</p><div class="names" id="ch"></div><p class="go" id="cn2" style="text-align:left;margin-top:16px"></p></div></div></div>';
+  app.innerHTML='<div class="center"><div style="text-align:center"><div class="brand">'+LOGO+'</div></div><div class="lob"><div class="lq"><div class="qr">'+QR+'</div><p class="go">Aponte a câmera do celular e entre no jogo</p></div><div class="lr"><p class="sub" style="text-align:left">Quem já está no jogo</p><div class="names" id="ch"></div><p class="go" id="cn2" style="text-align:left;margin-top:12px"></p></div></div><p class="sub" style="margin:18px 0 8px">Como o jogo funciona</p>'+rulesHTML()+'</div>';
   ks.forEach(k=>{const c=document.createElement("div");c.className="hex chip"+(G.seen[k]?"":" pop");G.seen[k]=1;c.innerHTML='<div class="in"></div>';c.firstChild.textContent=nm[k];$("#ch").append(c)});
   $("#cn2").textContent=ks.length?(ks.length===1?"1 jogador pronto":ks.length+" jogadores prontos"):"Aguardando jogadores…";
 }
 function timerH(lim,end){G.t0=Date.now();G.end=end;G.tk=setInterval(()=>{const e=(Date.now()-G.t0)/1000;$("#b").style.width=Math.max(0,100-e/lim*100)+"%";$("#s").textContent=Math.max(0,Math.ceil(lim-e))+"s";drawCount()},200)}
 function drawCount(){
   const e=$("#cnt");if(!e)return;
-  const k=G.phase==="final"?"f":G.qi,nm=names(),ids=Object.keys(nm),tot=ids.length;
+  const k=G.phase==="final"?"f":G.phase==="pal"?"p":G.qi,nm=names(),ids=Object.keys(nm),tot=ids.length;
   const miss=ids.filter(x=>!(G.A[x]&&G.A[x][k])),got=tot-miss.length;
   e.textContent=got+" de "+tot+" já responderam"+(miss.length&&miss.length<=3?" · faltam: "+miss.map(x=>nm[x]).join(", "):"");
   if(tot>0&&!miss.length&&!G.adv){G.adv=true;const ph=G.phase,qi=G.qi;setTimeout(()=>{if(G.phase===ph&&G.qi===qi)G.end()},1500)}
@@ -2522,19 +2527,48 @@ function suspects(){
   });
 }
 function totals(){
-  const T={};
-  Object.keys(G.A).forEach(pid=>{
-    let s=0;
-    G.order.forEach((qk,qi)=>{const a=G.A[pid][qi];if(!a)return;const c=QO[qk][1];const ok=c==="talvez"?(a.v==="talvez"||a.v==="depende"):a.v===c;if(ok)s+=Math.round(1000-500*a.e/LIM)});
-    const f=G.A[pid].f;if(f&&f.v==="Josias")s+=Math.round(3000-1000*f.e/LIMG);
+  const T={};names();
+  new Set([...Object.keys(G.A),...Object.keys(G.nm)]).forEach(pid=>{
+    const A=G.A[pid]||{};let s=0;
+    G.order.forEach((qk,qi)=>{const a=A[qi];if(!a)return;const c=QO[qk][1];const ok=c==="talvez"?(a.v==="talvez"||a.v==="depende"):a.v===c;if(ok)s+=Math.round((QO[qk][3]||1)*(1000-500*a.e/LIM))});
+    const f=A.f;if(f&&f.v==="Josias")s+=Math.round(4000-1500*f.e/LIMG);
+    const e1=A.p;if(e1&&e1.v==="Josias")s+=Math.round(4000-1500*e1.e/LIMG);else if(e1&&e1.v!=="skip")s-=1000;
     T[pid]={n:G.nm[pid]||"Jogador",s:s};
   });
   return T;
 }
+function drawPal(){
+  app.className="wide";
+  app.innerHTML=HEAD+'<div class="stage"><p class="sub">Palpite antecipado</p><div class="hex q"><div class="in"><h2>Quem já sabe quem é o nosso amigo secreto? Acertou, vence e o jogo acaba!</h2></div></div></div><div class="warnbox" style="font-size:22px">⚠ Atenção: quem errar o palpite perde 1.000 pontos. Quem não tiver certeza pode continuar jogando.</div><p class="fb" id="cnt"></p>';
+  $("#sg").innerHTML=segs(G.qi,G.order.length+1);$(".meta").textContent="Palpite antecipado";
+  timerH(LIMG,evalPal);
+}
+function evalPal(){
+  if(G.phase!=="pal")return;
+  let best=null;
+  Object.keys(G.A).forEach(pid=>{const p=G.A[pid].p;if(p&&p.v==="Josias"&&(!best||p.e<G.A[best].p.e))best=pid});
+  if(best){G.win=best;go("win")}else go("palres");
+}
+function drawPalRes(){
+  app.className="wide";let n=0;Object.keys(G.A).forEach(pid=>{const p=G.A[pid].p;if(p&&p.v!=="skip")n++});
+  app.innerHTML='<div class="center"><div class="logo">RESULTADO DO PALPITE</div><h1 class="title gold">Ninguém acertou</h1><p class="go"></p></div>';
+  $(".go").textContent=n?(n===1?"1 pessoa arriscou e errou. O jogo continua!":n+" pessoas arriscaram e erraram. O jogo continua!"):"Ninguém arriscou. O jogo continua!";
+}
+function drawWin(){
+  app.className="wide";const T=totals();
+  app.innerHTML='<div class="center"><div class="logo">TEMOS UM VENCEDOR</div><h1 class="title gold"></h1><p class="go">acertou: o amigo secreto é o Josias!</p></div>';
+  $(".title").textContent=(T[G.win]&&T[G.win].n)||"Jogador";
+}
+function drawParcial(){
+  app.className="wide";const T=totals(),ks=Object.keys(T).sort((a,b)=>T[b].s-T[a].s);
+  app.innerHTML='<div class="center"><div class="logo">RANKING PARCIAL</div><h1 class="title gold"></h1><div id="rk"></div></div>';
+  $(".title").textContent="Depois de "+(G.qi+1)+" perguntas";
+  ks.slice(0,8).forEach((k,i)=>{const p=document.createElement("p");p.className="rk fb";p.style.fontSize=i<3?"clamp(24px,3.6vw,36px)":"20px";p.textContent=(["🥇","🥈","🥉"][i]||(i+1)+"º")+" "+T[k].n+" · "+T[k].s+" pts";$("#rk").append(p)});
+}
 function drawEnd(){
   app.className="wide";const T=totals(),ks=Object.keys(T).sort((a,b)=>T[b].s-T[a].s);
   app.innerHTML='<div class="center"><div class="logo">PLACAR FINAL</div><h1 class="title gold">Ranking</h1><div id="rk"></div></div>';
-  if(G.phase==="reveal"){const r=document.createElement("div");r.className="reveal gold";r.textContent="O amigo secreto é o Josias!";$(".center").insertBefore(r,$("#rk"))}
+  if(G.phase==="reveal"){const r=document.createElement("div");r.className="reveal gold";r.textContent="O amigo secreto é o Josias!";$(".center").insertBefore(r,$("#rk"));if(G.win){const w=document.createElement("div");w.className="rk fb";w.textContent="🏆 Vencedor: "+((T[G.win]||{}).n||"")+" (acertou no palpite antecipado)";$(".center").insertBefore(w,$("#rk"))}}
   ks.forEach((k,i)=>{const p=document.createElement("p");p.className="rk fb";p.style.fontSize=i<3?"clamp(26px,4vw,40px)":"22px";p.textContent=(["🥇","🥈","🥉"][i]||(i+1)+"º")+" "+T[k].n+" · "+T[k].s+" pts";$("#rk").append(p)});
   if(!ks.length)$("#rk").textContent="Ninguém respondeu.";
 }
@@ -2545,15 +2579,19 @@ function playerInit(){
   app.innerHTML='<div class="center"><div class="brand big">'+LOGO+'</div><p style="margin-top:22px">Digite seu nome para entrar no jogo.</p><input id="n" maxlength="24" placeholder="Seu nome" autocomplete="off"><button id="go" class="btn">Entrar</button></div>';
   $("#go").onclick=()=>{pName=$("#n").value.trim()||"Convidado";joined=true;room.presence({role:"p",pid:PID,name:pName});view()};
 }
+function pwait(){app.innerHTML='<div class="center" style="justify-content:flex-start;padding-top:8px"><div class="brand">'+LOGO+'</div><p style="margin:14px 0 4px"></p><p class="sub">Como o jogo funciona</p>'+rulesHTML()+'</div>';$("p").textContent="Você está dentro, "+pName+"! Aguarde o início no telão."}
 function pmsg(t){app.innerHTML='<div class="center"><div class="brand big">'+LOGO+'</div><p style="margin-top:22px"></p></div>';$("p").textContent=t}
 function view(){
   const s=ST||{ph:"wait"},hasSus=!!(s.sus&&Array.isArray(s.sus[PID]));
-  const key=s.ph+"|"+s.qi+"|"+(s.ph==="final"?hasSus:"")+"|"+s.ep;
+  const key=s.ph+"|"+s.qi+"|"+(s.ph==="final"||s.ph==="pal"?hasSus:"")+"|"+(s.w||"")+"|"+s.ep;
   if(key===shown)return;shown=key;clearInterval(ptk);
   if(s.ph==="q")return pq(s);
   if(s.ph==="final")return hasSus?pf(s):pmsg("Calculando seus suspeitos…");
-  if(s.ph==="end"||s.ph==="reveal")return pmsg("Olhe para o telão!");
-  pmsg("Você está dentro, "+pName+"! Aguarde o início no telão.");
+  if(s.ph==="pal")return hasSus?pe(s):pmsg("Calculando seus suspeitos…");
+  if(s.ph==="palres")return pmsg("Olhe para o telão!");
+  if(s.ph==="win")return pmsg(s.w===PID?"Você acertou! Você é o vencedor! 🏆":"Temos um vencedor! Olhe para o telão.");
+  if(s.ph==="end"||s.ph==="reveal"||s.ph==="parcial")return pmsg("Olhe para o telão!");
+  pwait();
 }
 function clock(t0,lim){ptk=setInterval(()=>{const e=(Date.now()-t0)/1000;$("#b").style.width=Math.max(0,100-e/lim*100)+"%";$("#s").textContent=Math.max(0,Math.ceil(lim-e))+"s";if(e>=lim){clearInterval(ptk);document.querySelectorAll(".opt").forEach(x=>x.disabled=true);$("#note").textContent=mine?"Resposta registrada. Olhe para o telão.":"Tempo esgotado. Olhe para o telão."}},200)}
 function pick(v,k,t0,qi,lim){
@@ -2568,6 +2606,14 @@ function pq(s){
   $("#sg").innerHTML=segs(s.qi,s.n+1);$(".meta").textContent="Pergunta "+(s.qi+1)+" de "+(s.n+1);$("h2").textContent="“"+String(s.tx)+"”";
   OPS.forEach((o,k)=>$("#ops").append(hexBtn("opt","ABCD"[k]+":",o,()=>pick(KEY[k],k,t0,s.qi,LIM))));
   clock(t0,LIM);
+}
+function pe(s){
+  mine=null;const t0=Date.now();
+  app.innerHTML=HEAD+'<div class="stage"><p class="sub">Palpite antecipado</p><div class="hex q"><div class="in"><h2>Já sabe quem é? Acertou, vence e o jogo acaba.</h2></div></div></div><div class="warnbox">⚠ Atenção: se errar, você perde 1.000 pontos. Sem certeza? Escolha “Prefiro continuar jogando”.</div><div class="grid" id="ops"></div><div id="ops2" style="margin-top:12px"></div><p class="fb" id="note"></p>';
+  $("#sg").innerHTML=segs(9,s.n+1);$(".meta").textContent="Palpite antecipado";
+  s.sus[PID].slice(0,4).forEach((n,k)=>{n=String(n).slice(0,20);$("#ops").append(hexBtn("opt","",n,()=>pick(n,k,t0,"p",LIMG)))});
+  $("#ops2").append(hexBtn("opt","","Prefiro continuar jogando",()=>pick("skip",4,t0,"p",LIMG)));
+  clock(t0,LIMG);
 }
 function pf(s){
   mine=null;const t0=Date.now();
